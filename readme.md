@@ -45,6 +45,7 @@ export STAGING_BUCKET_NAME=com-yourcompany-bucket-name
 run `./workflow-create.sh` to create the workflow that will run when triggered.
 
 run `./workflow-feed.sh` that loads data to the `STAGING_BUCKET_NAME` S3 bucket, triggering the workflow.
+Please note that the job won't run unless it's the first time, or if the data is identical to a previous run. This is by design
 
 run `./workflow-delete.sh` to remove everything.
 
@@ -75,4 +76,28 @@ Monitor errors [here](https://us-east-1.console.aws.amazon.com/cloudwatch/home?r
 
 # Technotes
 
+## Crawler
+
 Creating a table for the Crawler is not needed as the crawler will create one on its first run.
+
+## ENV parameters
+
+Most are self-explanatory.
+The two below 
+```shell
+PROCESSED_QUERY_ID=AthenaProcessedCityDataQueryId
+RAW_QUERY_ID=AthenaOriginalCityDataQueryId
+
+```
+are from CloudFormation output:
+```yaml
+  AthenaProcessedCityDataQueryId
+    Value: !Ref ProcessedCityDataAthenaNamedQuery
+    Description: Returns the data after transformation
+
+  AthenaOriginalCityDataQueryId:
+    Value: !Ref CityDataAthenaNamedQuery
+    Description: Returns the data prior to transformation
+
+```
+And are used by the `athena_query.rb` script to get to Athena's query IDs based on the CF query object names.
