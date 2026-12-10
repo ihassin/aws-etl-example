@@ -1,8 +1,17 @@
 # Intro
 
-Messing about with AWS Glue: Creating a database, crawler, etl job, athena qureies
+AWS Glue exampple creating a database, crawler, etl job, Athena queries
+
+The ETL workflow ingests `data/CityData.csv` which lists some cities with missing values for 'state'.
+It then runs a data quality script that flags that the values are missing and the ETL workflow will call another script to correct the data replacing the missing values with 'n/a' using Python code in `scripts`.
+
+The results can be monitored using an `Athena` query or using `duckdb` to check the resulting Parquet files. (See below)
 
 # Setup
+
+## Environment setup
+
+Create a `.env` file using `env.example` structure using the values of your choice.
 
 ## AWS Profile and credentials
 
@@ -10,13 +19,13 @@ Your rc file, i.e. .zshrc, should contain an exported environment variable named
 
 For example:
 ```shell
-export AWS_GLUE_EXAMPLE_PROFILE=TW
+export AWS_GLUE_EXAMPLE_PROFILE=AWS_GLUE_EXAMPLE_PROFILE
 ```
 
-In conjunction with this, create the '[TW]' entry in your local credentials file, i.e. `~/.aws/credentials`.
+In conjunction with this, create the '[AWS_GLUE_EXAMPLE_PROFILE]' entry in your local credentials file, i.e. `~/.aws/credentials`.
 For example:
 ```shell
-[TW]
+[AWS_GLUE_EXAMPLE_PROFILE]
 aws_access_key_id=ABC
 aws_secret_access_key=DEF
 aws_session_token=GHI
